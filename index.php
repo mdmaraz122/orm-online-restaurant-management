@@ -1,0 +1,1 @@
+<?php header("Location: view/nayem_index.html"); exit; ?>

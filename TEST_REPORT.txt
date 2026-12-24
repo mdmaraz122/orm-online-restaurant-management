@@ -1,0 +1,20 @@
+NAYEM MVC PROJECT — REPAIR NOTES
+================================
+
+Changes in this repair:
+- Made session-cookie path dynamic so it works under /orm, /p2/orm, or another htdocs subfolder.
+- Made unauthenticated redirects use the detected project base path.
+- Kept all existing Nayem-prefixed MVC filenames and updated the customer login form to explicitly send login_mode=customer.
+- Added no-cache headers to the login controller to reduce stale form/POST cache behavior.
+- RememberedUsername cookie now uses the detected project path and is cleared when the checkbox is not selected.
+- Kept Model/Database.php and restaurant_management.sql unchanged.
+
+Verification:
+- PHP syntax lint performed on every PHP file in this package.
+- Static path/reference checks performed for Nayem module forms, links, includes, and assets.
+- Database runtime and browser login were not executable in this environment because mysqli/MySQL is unavailable.
+
+Important:
+- Use the URL matching your actual folder. For C:\xampp\htdocs\p2\orm use http://localhost/p2/orm/
+- Do not open PHP files with file://. Use Apache via localhost.
+- Import nayem_module_tables.sql only once if its tables do not already exist.
