@@ -1,0 +1,4 @@
+# ছবি দেখা যাবে, কিন্তু এই folder-এ কোনো PHP ফাইল চলবে না
+<FilesMatch "(?i)\.(php\d?|phtml|phar)$">
+    Require all denied
+</FilesMatch>
