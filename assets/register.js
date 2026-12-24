@@ -10,14 +10,19 @@ function validateRegister() {
   let success = document.getElementById("success-message");
 
   let errorIds = ["name", "email", "phone", "role", "gender", "password", "confirm", "terms"];
+
   for (let i = 0; i < errorIds.length; i++) {
     document.getElementById(errorIds[i] + "-error").innerHTML = "";
   }
+
+  document.getElementById("email-error").style.color = "red";
+
   banner.style.display = "none";
   success.style.display = "none";
 
   let genders = document.getElementsByName("gender");
   let gender = "";
+
   for (let i = 0; i < genders.length; i++) {
     if (genders[i].checked) {
       gender = genders[i].value;
@@ -30,16 +35,25 @@ function validateRegister() {
     document.getElementById("name-error").innerHTML = "Enter your full name (at least 3 letters).";
     valid = false;
   }
+  else if (!/^[A-Za-z ]+$/.test(name)) {
+    document.getElementById("name-error").innerHTML = "Name can only contain letters and spaces.";
+    valid = false;
+  }
+  else if (name.length > 100) {
+    document.getElementById("name-error").innerHTML = "Name cannot exceed 100 characters.";
+    valid = false;
+  }
 
   if (email == "") {
     document.getElementById("email-error").innerHTML = "Enter your email.";
     valid = false;
-  } else if (!email.includes("@") || !email.includes(".")) {
+  }
+  else if (!email.includes("@") || !email.includes(".") || email.length > 150) {
     document.getElementById("email-error").innerHTML = "Enter a valid email.";
     valid = false;
   }
 
-  if (phone.length != 11 || isNaN(phone)) {
+  if (!/^[0-9]{11}$/.test(phone)) {
     document.getElementById("phone-error").innerHTML = "Phone must be exactly 11 digits.";
     valid = false;
   }
@@ -54,10 +68,11 @@ function validateRegister() {
     valid = false;
   }
 
-  if (password.length < 8) {
-    document.getElementById("password-error").innerHTML = "Password needs at least 8 characters.";
+  if (password.length < 8 || password.length > 72) {
+    document.getElementById("password-error").innerHTML = "Password needs 8 to 72 characters.";
     valid = false;
-  } else if (!/[0-9]/.test(password)) {
+  }
+  else if (!/[0-9]/.test(password)) {
     document.getElementById("password-error").innerHTML = "Password needs at least one number.";
     valid = false;
   }
@@ -76,30 +91,51 @@ function validateRegister() {
     return false;
   }
 
-  let admins = JSON.parse(localStorage.getItem("admins")) || [];
+  return true;
+}
 
-  let exists = (email == "admin@restaurant.com");
-  for (let i = 0; i < admins.length; i++) {
-    if (admins[i].email == email) {
-      exists = true;
+
+// AJAX Email Availability Check
+
+function checkEmail() {
+
+  let email = document.getElementById("email").value.trim().toLowerCase();
+  let emailError = document.getElementById("email-error");
+
+  if (email == "") {
+    emailError.innerHTML = "";
+    return;
+  }
+
+  let xhttp = new XMLHttpRequest();
+
+  xhttp.onreadystatechange = function () {
+
+    if (this.readyState == 4 && this.status == 200) {
+
+      if (document.getElementById("email").value.trim().toLowerCase() != email) {
+        return;
+      }
+
+      let response = JSON.parse(this.responseText);
+
+      emailError.textContent = response.message;
+
+      if (response.available == true) {
+        emailError.style.color = "green";
+      }
+      else {
+        emailError.style.color = "red";
+      }
     }
-  }
+  };
 
-  if (exists) {
-    banner.innerHTML = "This email is already registered.";
-    banner.style.display = "block";
-    return false;
-  }
+  xhttp.open("POST", "../Controller/check_email.php", true);
 
-  admins.push({ name: name, email: email, phone: phone, gender: gender, role: role, password: password });
-  localStorage.setItem("admins", JSON.stringify(admins));
+  xhttp.setRequestHeader(
+    "Content-Type",
+    "application/x-www-form-urlencoded"
+  );
 
-  success.innerHTML = "Account created. Taking you to the login page...";
-  success.style.display = "block";
-
-  setTimeout(function () {
-    window.location.href = "login.html";
-  }, 2000);
-
-  return false;
+  xhttp.send("email=" + encodeURIComponent(email));
 }
