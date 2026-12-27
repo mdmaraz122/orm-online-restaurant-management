@@ -1,0 +1,30 @@
+/* Nayem MVC module styles: loaded after the original restaurant stylesheet. */
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: #fff8f0; color: #29232a; font-family: Arial, Helvetica, sans-serif; line-height: 1.5; }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 16px clamp(16px, 4vw, 48px); background: #c5397b; color: #fff; }
+nav strong { margin-right: auto; font-size: 1.15rem; }
+nav a { color: #fff; text-decoration: none; font-weight: 600; margin: 0; }
+nav a:hover { text-decoration: underline; }
+nav form { display: inline-flex; margin: 0; }
+main { width: min(100% - 32px, 1080px); margin: 32px auto; padding: 0; }
+h1, h2, h3 { line-height: 1.2; margin: 0 0 18px; color: #3b2531; }
+p { margin: 10px 0; }
+.contact-box { width: min(100%, 720px); height: auto; min-height: 0; margin: 28px auto; padding: clamp(20px, 4vw, 36px); background: #fff; border-radius: 16px; box-shadow: 0 8px 28px rgba(58, 31, 45, .12); font-size: 16px; font-weight: 400; }
+.contact-box label { display: block; margin: 14px 0 6px; font-weight: 600; }
+.contact-box input:not([type=radio]):not([type=checkbox]):not([type=file]), .contact-box textarea, .contact-box input[type=file] { display: block; width: 100%; max-width: 100%; height: auto; min-height: 42px; padding: 10px 12px; border: 1px solid #d7cbd1; border-radius: 8px; text-align: left; background: #fff; font: inherit; }
+.contact-box textarea { min-height: 120px; resize: vertical; }
+.contact-box input[type=radio], .contact-box input[type=checkbox] { width: auto; height: auto; margin-right: 7px; }
+.contact-box fieldset { border: 1px solid #eadde4; border-radius: 8px; padding: 12px 16px; margin: 14px 0; }
+.contact-box fieldset label, .contact-box label.inline { display: inline-flex; align-items: center; margin-right: 14px; font-weight: 400; }
+.contact-box button, button, .contact-actions a { display: inline-block; border: 0; border-radius: 8px; padding: 10px 16px; background: #c5397b; color: #fff; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+.contact-box button:hover, button:hover, .contact-actions a:hover { background: #a72d67; }
+.contact-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 20px; }
+.error { color: #b4233c; font-size: .9rem; }
+#idMessage, #usernameMessage { display: inline-block; margin: 4px 0; font-size: .9rem; }
+#count { color: #6d5963; font-size: .9rem; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { padding: 10px; border: 1px solid #eadde4; text-align: left; }
+th { background: #f7e8ef; }
+.inline { display: inline; }
+@media (max-width: 640px) { nav { gap: 10px; } nav strong { width: 100%; } main { width: min(100% - 20px, 1080px); margin: 18px auto; } .contact-box { margin: 12px auto; } table { display: block; overflow-x: auto; } }

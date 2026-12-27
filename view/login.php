@@ -3,8 +3,8 @@
 require_once __DIR__ . "/../auth.php";
 
 $errors = $_SESSION["login_errors"] ?? [];
-$oldEmail = $oldEmail = $_SESSION["login_email"] 
-            ?? $_COOKIE["remember_admin"] 
+$oldEmail = $oldEmail = $_SESSION["login_email"]
+            ?? $_COOKIE["remember_admin"]
             ?? "";
 unset($_SESSION["login_errors"]);
 unset($_SESSION["login_email"]);

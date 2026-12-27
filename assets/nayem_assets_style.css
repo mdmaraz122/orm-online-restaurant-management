@@ -1,0 +1,54 @@
+body { font-family: Arial, sans-serif; margin: 24px; color: #222; }
+main { max-width: 1000px; }
+nav { margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid #ccc; }
+nav a { margin-right: 15px; }
+nav form, .inline { display: inline; }
+label { display: block; margin-top: 12px; }
+input[type=text], input[type=email], input[type=password], textarea {
+    display: block; width: 320px; max-width: 95%; padding: 6px;
+}
+button { margin-top: 8px; padding: 6px 12px; cursor: pointer; }
+.error { color: #b00020; display: block; }
+table { border-collapse: collapse; margin-top: 18px; }
+th, td { border: 1px solid #aaa; padding: 8px; text-align: left; }
+th { background: #eee; }
+#liveResults p { margin: 5px 0; }
+
+body { margin: 0; background: #fff8f0; }
+main { margin: 24px auto; padding: 0 16px; }
+nav { padding: 15px; background: rgb(197, 57, 123); color: white; }
+nav strong { display: inline-block; margin-right: 16px; }
+nav a { display: inline-block; margin-bottom: 5px; color: white; }
+.contact-box {
+    box-sizing: border-box;
+    max-width: 680px;
+    margin: auto;
+    padding: 20px;
+    background: white;
+    border-radius: 12px;
+}
+.contact-box input:not([type="radio"]):not([type="checkbox"]),
+.contact-box textarea {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    padding: 8px;
+}
+.contact-box textarea { min-height: 100px; }
+.contact-box fieldset { border: 0; padding: 0; margin: 12px 0; }
+.phone-field { display: flex; align-items: center; gap: 8px; }
+.phone-field input { min-width: 0; }
+.contact-box .error { margin: 5px 0; font-size: 14px; }
+.contact-box .error:empty, #sendMsg:empty { display: none; }
+#sendMsg { color: green; }
+.contact-actions { display: flex; gap: 10px; margin-top: 20px; }
+.contact-actions a, .contact-submit {
+    background: rgb(197, 57, 123);
+    color: white;
+    text-decoration: none;
+    border: 0;
+    border-radius: 5px;
+    padding: 8px 12px;
+}
+table { max-width: 100%; }

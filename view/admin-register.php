@@ -45,7 +45,7 @@ unset($_SESSION["success"]);
 
         <form method="POST"
               action="../Controller/validate.php"
-              
+
               novalidate>
 
           <div class="form-grid">
