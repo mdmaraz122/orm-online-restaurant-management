@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . "/../auth.php";
-postOnly();
+csrfPostOnly();
 require_once __DIR__ . "/../Model/nayem_authentication.php";
 
 $mode = (($_POST["login_mode"] ?? "") === "admin") ? "admin" : "customer";

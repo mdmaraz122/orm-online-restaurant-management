@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . "/../auth.php";
 requireLogin();
-postOnly();
+csrfPostOnly();
 require_once __DIR__ . "/../Model/nayem_contact.php";
 
 $customerName = $_POST["customerName"] ?? "";

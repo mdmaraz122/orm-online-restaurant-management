@@ -5,7 +5,7 @@ if (isset($_SESSION["LoggedInId"])) {
     header("Location: ../view/nayem_contact_form.php");
     exit;
 }
-postOnly();
+csrfPostOnly();
 require_once __DIR__ . "/../Model/nayem_customer.php";
 
 $customerName = $_POST["CustomerName"] ?? "";

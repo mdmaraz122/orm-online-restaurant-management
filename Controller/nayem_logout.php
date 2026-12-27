@@ -1,6 +1,6 @@
 <?php
 require_once __DIR__ . "/../auth.php";
-postOnly();
+csrfPostOnly();
 session_unset();
 $_SESSION["accessControl"] = false;
 setcookie(session_name(), "", time() - 3600, $cookiePath);
