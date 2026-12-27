@@ -18,7 +18,7 @@ function requireLogin() {
         ($_SESSION["accessControl"] ?? false) !== true &&
         !isset($_SESSION["admin_id"])
     ) {
-        header("Location: ../view/login.html");
+        header("Location: ../view/login.php");
         exit;
     }
 }
@@ -27,7 +27,7 @@ function requireAdmin()
 {
     requireLogin();
 
-    if (($_SESSION["admin_role"] ?? null) !== "Admin") {
+    if (!in_array($_SESSION["admin_role"] ?? null, ["Admin", "Manager"], true)) {
         die("Access denied.");
     }
 }
