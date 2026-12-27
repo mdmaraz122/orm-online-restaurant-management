@@ -14,8 +14,20 @@ function postOnly() {
 }
 
 function requireLogin() {
-    if (($_SESSION["accessControl"] ?? false) !== true) {
+    if (
+        ($_SESSION["accessControl"] ?? false) !== true &&
+        !isset($_SESSION["admin_id"])
+    ) {
         header("Location: ../view/login.html");
         exit;
+    }
+}
+
+function requireAdmin()
+{
+    requireLogin();
+
+    if (($_SESSION["admin_role"] ?? null) !== "Admin") {
+        die("Access denied.");
     }
 }
