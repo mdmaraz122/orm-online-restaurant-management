@@ -26,11 +26,11 @@ $categories = getProductCategories();
             </a>
         </div>
         <nav class="header-btn">
-            <a href="dashboard.html" class="btn text-primary">Dashboard</a>
-            <a href="user-management.html" class="btn text-primary">Users</a>
+            <a href="dashboard.php" class="btn text-primary">Dashboard</a>
+            <a href="user-management.php" class="btn text-primary">Users</a>
             <a href="category-list.php" class="btn text-primary">Categories</a>
             <a href="product-list.php" class="btn text-primary active">Products</a>
-            <a href="index.html" class="btn text-danger">Logout</a>
+            <a href="login.php" class="btn text-danger">Logout</a>
         </nav>
     </header>
 
